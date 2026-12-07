@@ -1,11 +1,11 @@
-import { investigate, config, resolveModels } from '../lib/agent.js';
+import { investigate, config, resolveModels, modelNames } from '../lib/agent.js';
 
 const MAX_ROWS = 20000;
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     const c = config();
-    const models = c.key ? await resolveModels(c) : [];
+    const models = modelNames(c.key ? await resolveModels(c) : []);
     return res.status(200).json({ llm: models.length > 0, model: models[0] || null, fallbacks: models.slice(1) });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });

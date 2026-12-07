@@ -26,13 +26,15 @@ LLM_API_KEY=... node scripts/dev.js   # agent mode
 node scripts/test.js && node scripts/test-agent.js
 ```
 
-## Configure the LLM (all free tiers)
-| Provider | `LLM_BASE_URL` | `LLM_MODEL` |
-|---|---|---|
-| Groq (default) | `https://api.groq.com/openai/v1` | auto-picked from `/models` (e.g. `openai/gpt-oss-120b`) |
-| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` |
+## Configure the LLM (free tiers, no card needed)
+Set either key, or both, as Vercel environment variables. With both, the agent spreads load across providers and falls through to the other when one is rate-limited.
 
-Set `LLM_API_KEY` (and optionally the other two) as environment variables in Vercel. If `LLM_MODEL` is unset, the server lists the provider's models and picks the strongest tool-calling one, so a retired free-tier model never breaks the app.
+| Env var | Provider | Get a key |
+|---|---|---|
+| `LLM_API_KEY` | Groq (OpenAI-compatible) | console.groq.com → API Keys |
+| `GEMINI_API_KEY` | Google Gemini (OpenAI-compatible endpoint) | aistudio.google.com → Get API key |
+
+Models are auto-picked from each provider's `/models` list (the strongest tool-calling one we recognise), so a retired free-tier model never breaks the app. To pin one, set `LLM_MODEL` / `GEMINI_MODEL`.
 
 ## With 10 more hours
 Pull data straight from the Razorpay API (Payments, Settlements Recon) instead of CSVs, one-click actions (refund, payment link, order update) behind human approval, learn merchant-specific patterns across months, and stream the agent's steps live.
