@@ -2,6 +2,7 @@
 import { generateSample } from '../lib/sample.js';
 import { reconcile } from '../lib/engine.js';
 process.env.LLM_API_KEY = 'fake';
+process.env.LLM_MODEL = 'fake-model';
 const { investigate } = await import('../lib/agent.js');
 const s = generateSample();
 const r = reconcile(s, { asOf: s.asOf + 'T23:59:00+05:30' });

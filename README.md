@@ -27,10 +27,10 @@ node scripts/test.js && node scripts/test-agent.js
 ## Configure the LLM (all free tiers)
 | Provider | `LLM_BASE_URL` | `LLM_MODEL` |
 |---|---|---|
-| Groq (default) | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| Groq (default) | `https://api.groq.com/openai/v1` | auto-picked from `/models` (e.g. `openai/gpt-oss-120b`) |
 | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` |
 
-Set `LLM_API_KEY` (and optionally the other two) as environment variables in Vercel.
+Set `LLM_API_KEY` (and optionally the other two) as environment variables in Vercel. If `LLM_MODEL` is unset, the server lists the provider's models and picks the strongest tool-calling one, so a retired free-tier model never breaks the app.
 
 ## With 10 more hours
 Pull data straight from the Razorpay API (Payments, Settlements Recon) instead of CSVs, one-click actions (refund, payment link, order update) behind human approval, learn merchant-specific patterns across months, and stream the agent's steps live.
