@@ -59,6 +59,16 @@
         </div>
       </div>
     </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="card"><div class="k">1 · Match with code</div><p>A deterministic engine ties orders, payments and settlements together to the paisa and flags 9 exception types. It's exact, instant and free, with no AI guessing involved.</p></div>
+        <div class="card"><div class="k">2 · Investigate with an agent</div><p>For each exception, an LLM runs a tool-calling loop over read-only tools (<code>search_payments</code>, <code>payments_for_order</code>, <code>settlement_batch</code>…) and follows the evidence wherever it leads.</p></div>
+        <div class="card"><div class="k">3 · Act on a structured finding</div><p>Every answer is the same shape: root cause, action type, the exact fix with IDs and amounts, confidence, evidence, and a draft message for the customer or Razorpay support.</p></div>
+      </div>
+      <p class="fine">Guardrails: the agent can only use IDs that tools return, its output is schema-constrained, and if the LLM is unavailable or rate-limited a rule-based investigator gives the same shape of answer, so the app never dead-ends.</p>
+    </section>
   </main>
 
   <footer>Built for the Razorpay AI Builders challenge · Free stack: Vercel Hobby + a free-tier LLM · <a href="https://github.com/roymayo593/recon-agent" id="gh">Source</a></footer>

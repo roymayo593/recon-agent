@@ -83,3 +83,11 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   .drops, .stats { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .panel { position: static; } .links { margin-left: 0; }
 }
 @media (max-width: 560px) { .drops { grid-template-columns: 1fr; } }
+.how { margin-top: 36px; }
+.how h2 { font-size: 20px; margin: 0 0 12px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.steps .k { font-weight: 700; color: var(--blue); font-size: 14px; }
+.steps p { margin: 6px 0 0; font-size: 14px; color: var(--mute); }
+.steps code { font-size: 12px; background: var(--blue-50); padding: 1px 4px; border-radius: 4px; }
+.fine { font-size: 13px; color: var(--mute); margin-top: 12px; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }

@@ -1,5 +1,7 @@
 # Recon Agent
 
+**Live demo: https://recon-agent-ai.vercel.app** (click "Try it with sample data")
+
 **An AI agent that reconciles a Razorpay merchant's books, then investigates every mismatch and tells you how to fix it.**
 
 Every month, D2C founders and finance teams export three files (their order book, the Razorpay payments report and the settlement report) and spend hours in spreadsheets working out why the numbers don't tie. Recon Agent does it in seconds:
