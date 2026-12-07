@@ -89,7 +89,7 @@ async function open(id) {
   const p = $('#panel');
   p.innerHTML = `<div class="ph"><h3>${esc(e.title)}</h3><p>${esc(e.detail)}</p></div>
     <div class="sect">Agent trace</div><div class="trace" id="trace"></div>
-    <div class="thinking" id="think"><span class="dot"></span>${llm ? 'Agent is investigating…' : 'Investigating…'}</div><div id="fnd"></div>`;
+    <div class="thinking" id="think"><span class="dot"></span>${llm ? 'Agent is investigating (free-tier LLM, can take 5–20 s)…' : 'Investigating…'}</div><div id="fnd"></div>`;
   if (matchMedia('(max-width: 900px)').matches) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const cached = results.get(id);
   const out = cached && cached !== 'running' ? cached : await investigate(e);
@@ -98,12 +98,14 @@ async function open(id) {
   for (const [i, s] of out.trace.entries()) {
     if (!cached || cached === 'running') await new Promise(r => setTimeout(r, 260));
     if (selected !== id) return;
-    const n = Array.isArray(s.result) ? `${s.result.length} result${s.result.length === 1 ? '' : 's'}` : s.result?.error ? 'not found' : 'found';
-    tr.insertAdjacentHTML('beforeend', `<details class="step"><summary><span class="n">${i + 1}</span>${esc(s.tool)}(${esc(Object.entries(s.args).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', '))})<span class="r">${n}</span></summary><pre>${esc(JSON.stringify(s.result, null, 2))}</pre></details>`);
+    const n = s.tool === 'verifier' ? (s.result.rejected ? '✗ sent back to agent' : s.result.accepted === false ? '⚠ flagged' : '✓ accepted')
+      : Array.isArray(s.result) ? `${s.result.length} result${s.result.length === 1 ? '' : 's'}` : s.result?.error ? 'not found' : 'found';
+    const label = s.tool === 'verifier' ? 'verifier: check finding against data' : `${s.tool}(${Object.entries(s.args).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ')})`;
+    tr.insertAdjacentHTML('beforeend', `<details class="step ${s.tool === 'verifier' ? (s.result.rejected ? 'vbad' : 'vok') : ''} ${s.auto ? 'auto' : ''}"><summary><span class="n">${i + 1}</span>${esc(label)}${s.auto ? ' <span class="tag">preloaded</span>' : ''}<span class="r">${esc(n)}</span></summary><pre>${esc(JSON.stringify(s.result, null, 2))}</pre></details>`);
   }
   $('#think').remove();
   const f = out.finding;
-  $('#fnd').innerHTML = `<div class="sect">Diagnosis <span class="tag">· ${out.mode === 'llm' ? esc(out.model) : 'rule-based'}</span></div>
+  $('#fnd').innerHTML = `<div class="sect">Diagnosis <span class="tag">· ${out.mode === 'llm' ? esc(out.model) : 'rule-based'}${out.cached ? ' · cached' : ''}</span></div>
     <div class="finding">
       <p class="rc">${esc(f.root_cause)}</p>
       <div class="act"><b>${esc(f.action_type.replace(/_/g, ' '))}</b><span>${esc(f.recommended_action)}</span></div>

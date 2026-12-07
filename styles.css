@@ -91,3 +91,6 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .steps code { font-size: 12px; background: var(--blue-50); padding: 1px 4px; border-radius: 4px; }
 .fine { font-size: 13px; color: var(--mute); margin-top: 12px; }
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+.step.auto summary { color: var(--mute); }
+.step.vok { border-color: #bfe5cf; } .step.vok summary .r { color: var(--green); }
+.step.vbad { border-color: #f3c4c4; background: var(--red-50); } .step.vbad summary .r { color: var(--red); }

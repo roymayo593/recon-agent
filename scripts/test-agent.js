@@ -22,5 +22,5 @@ const out = await investigate(e, r.data);
 console.log(JSON.stringify({ mode: out.mode, steps: out.trace.map(t => t.tool), finding: out.finding }, null, 1));
 // rate-limit fallback
 globalThis.fetch = async () => ({ ok: false, status: 429, text: async () => 'rate limited' });
-const fb = await investigate(e, r.data);
+const fb = await investigate(r.exceptions.find(x => x.type === 'SHORT_SETTLEMENT'), r.data);
 console.log('fallback:', fb.mode, '|', fb.note);

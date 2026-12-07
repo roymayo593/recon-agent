@@ -14,6 +14,8 @@ The sample dataset hides 11 realistic problems. One of them is a payment whose r
 ## Why it's built this way
 - **Matching is code, not AI.** It's exact, fast, free and auditable. The LLM is used only where judgement is needed: connecting evidence across records.
 - **The agent can't hallucinate IDs.** It only sees what tools return, and its output is schema-constrained through a `submit_finding` tool.
+- **A verifier checks every finding before it's shown.** IDs must exist, and a payment can't be linked to an order that's already paid (that would hide a double charge). Rejected findings go back to the agent with the reason. In testing this caught a real mistake: the model saw the typo'd receipt and wanted to *link* the payment, the verifier pointed out the order was already paid, and the agent corrected itself to *refund*.
+- **Built for free-tier limits.** Records the agent always needs are preloaded (saving 2–3 LLM round trips). On a rate limit it waits the few seconds the provider asks, then falls back to the next free model. Repeat investigations are cached.
 - **It never breaks the demo.** With no API key, or when it hits a free-tier rate limit, a rule-based investigator produces the same shape of answer.
 - **Costs ₹0.** Static site plus one Vercel function on the Hobby plan, with any OpenAI-compatible free-tier LLM.
 
