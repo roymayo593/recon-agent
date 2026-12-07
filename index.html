@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recon Agent: AI payment reconciliation for Razorpay merchants</title>
+  <meta name="description" content="Upload your order book, Razorpay payments and settlement reports. Find every mismatch, then let an AI agent investigate each one.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23305cff'/><path d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">✓</span> Recon Agent</div>
+    <div id="mode" class="badge">checking agent…</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Close your books without the spreadsheet hunt.</h1>
+      <p>Add your <b>order book</b>, <b>Razorpay payments export</b> and <b>settlement report</b>. Recon Agent matches every rupee and flags what doesn't add up. An AI agent then investigates each problem: it pulls records, follows leads, and hands you the root cause, the fix and a ready-to-send message.</p>
+    </section>
+
+    <section class="inputs card">
+      <div class="drops">
+        <label class="drop" data-k="orders"><input type="file" accept=".csv" hidden><span class="dt">1 · Order book</span><span class="dd">order_id, date, customer_email, amount, status</span><span class="df">Choose CSV</span></label>
+        <label class="drop" data-k="payments"><input type="file" accept=".csv" hidden><span class="dt">2 · Razorpay payments</span><span class="dd">payment_id, order_ref/receipt, amount, fee, tax, status, email, created_at</span><span class="df">Choose CSV</span></label>
+        <label class="drop" data-k="settlements"><input type="file" accept=".csv" hidden><span class="dt">3 · Settlement report</span><span class="dd">settlement_id, payment_id, credit, utr, settled_at</span><span class="df">Choose CSV</span></label>
+      </div>
+      <div class="row">
+        <button id="sample" class="btn primary">▶ Try it with sample data</button>
+        <button id="run" class="btn" disabled>Reconcile my files</button>
+        <label class="asof">As of <input id="asof" type="date"></label>
+        <span class="links">Sample CSVs: <a href="#" data-dl="orders">orders</a> · <a href="#" data-dl="payments">payments</a> · <a href="#" data-dl="settlements">settlements</a></span>
+      </div>
+      <p class="privacy">Matching runs entirely in your browser. Data goes to the agent only when you click Investigate, and nothing is stored.</p>
+    </section>
+
+    <section id="results" hidden>
+      <div class="stats">
+        <div class="stat"><div class="sv" id="s-orders"></div><div class="sl">orders checked</div></div>
+        <div class="stat"><div class="sv" id="s-matched"></div><div class="sl">auto-matched</div></div>
+        <div class="stat warn"><div class="sv" id="s-ex"></div><div class="sl">exceptions</div></div>
+        <div class="stat bad"><div class="sv" id="s-risk"></div><div class="sl">money at risk</div></div>
+      </div>
+
+      <div class="split">
+        <div class="card list">
+          <div class="lh">
+            <h2>Exceptions</h2>
+            <div>
+              <button id="all" class="btn primary sm">Investigate all</button>
+              <button id="export" class="btn sm">Export CSV</button>
+            </div>
+          </div>
+          <div id="exlist"></div>
+        </div>
+        <div class="card panel" id="panel">
+          <div class="empty">Pick an exception to see the agent investigate it.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built for the Razorpay AI Builders challenge · Free stack: Vercel Hobby + a free-tier LLM · <a href="https://github.com/" id="gh">Source</a></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
